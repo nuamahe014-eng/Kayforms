@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+```
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Attendance Submitted</title>
+
+<style>
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f7f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .success-container {
+        background: white;
+        width: 90%;
+        max-width: 500px;
+        padding: 40px;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .success-icon {
+        font-size: 60px;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        color: #198754;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        font-size: 16px;
+    }
+
+    .details {
+        background: #f8f9fa;
+        padding: 20px;
+        margin-top: 25px;
+        border-radius: 10px;
+        text-align: left;
+    }
+
+    .details p {
+        margin: 10px 0;
+    }
+
+    .details strong {
+        color: #333;
+    }
+
+    .back-button {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 12px 25px;
+        background: #198754;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+    .back-button:hover {
+        background: #146c43;
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<div class="success-container">
+
+    <div class="success-icon">
+        ✅
+    </div>
+
+    <h1>
+        Attendance Submitted Successfully!
+    </h1>
+
+    <p>
+        Thank you, {{ name }}.
+        Your attendance has been recorded.
+    </p>
+
+    <div class="details">
+
+        <p>
+            <strong>Student Name:</strong>
+            {{ name }}
+        </p>
+
+        <p>
+            <strong>Course:</strong>
+            {{ course }}
+        </p>
+
+        <p>
+            <strong>Session Code:</strong>
+            {{ session_code }}
+        </p>
+
+        <p>
+            <strong>Date & Time:</strong>
+            {{ date_time }}
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('attendance') }}"
+       class="back-button">
+
+        Back to Attendance
+
+    </a>
+
+</div>
+```
+
+</body>
+</html>

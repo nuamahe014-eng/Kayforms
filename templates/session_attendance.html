@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Session Attendance</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="dashboard-container">
+
+    <h1>
+        {{ session_data["course"] }}
+    </h1>
+
+    <p>
+        <strong>Session Code:</strong>
+        {{ session_data["session_code"] }}
+    </p>
+
+    <p>
+        <strong>Created:</strong>
+        {{ session_data["date_time"] }}
+    </p>
+
+
+    <h2>
+        Students Present:
+        {{ attendance|length }}
+    </h2>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>
+                    ID
+                </th>
+
+                <th>
+                    Student Name
+                </th>
+
+                <th>
+                    Index Number
+                </th>
+
+                <th>
+                    Date & Time
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for student in attendance %}
+
+            <tr>
+
+                <td>
+                    {{ student["id"] }}
+                </td>
+
+                <td>
+                    {{ student["name"] }}
+                </td>
+
+                <td>
+                    {{ student["index_number"] }}
+                </td>
+
+                <td>
+                    {{ student["date_time"] }}
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="4">
+
+                    No students have marked attendance yet.
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+
+    <br>
+
+
+    <a href="{{ url_for('dashboard') }}">
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

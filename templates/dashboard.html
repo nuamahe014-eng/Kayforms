@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Class Rep Dashboard
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="dashboard-layout">
+
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                ✓
+            </div>
+
+            <div>
+
+                <h2>
+                    AttendEase
+                </h2>
+
+                <p>
+                    Class Attendance
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="nav-item active"
+            >
+
+                <span>
+                    📊
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="{{ url_for('create_session') }}"
+                class="nav-item"
+            >
+
+                <span>
+                    ➕
+                </span>
+
+                Create Session
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a
+                href="{{ url_for('logout') }}"
+                class="logout-link"
+            >
+
+                <span>
+                    🚪
+                </span>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="top-bar">
+
+            <div>
+
+                <p class="welcome-small">
+                    Welcome back 👋
+                </p>
+
+                <h1>
+                    Class Rep Dashboard
+                </h1>
+
+            </div>
+
+
+            <a
+                href="{{ url_for('create_session') }}"
+                class="create-session-button"
+            >
+
+                <span>
+                    +
+                </span>
+
+                Create Session
+
+            </a>
+
+        </header>
+
+
+
+        <!-- =====================================
+             STATISTICS CARDS
+        ====================================== -->
+
+        <section class="stats-grid">
+
+
+            <!-- TOTAL STUDENTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    👥
+                </div>
+
+                <div>
+
+                    <p>
+                        Total Attendance
+                    </p>
+
+                    <h2>
+                        {{ attendance|length }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TOTAL SESSIONS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    📚
+                </div>
+
+                <div>
+
+                    <p>
+                        Total Sessions
+                    </p>
+
+                    <h2>
+                        {{ sessions|length }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TODAY'S ATTENDANCE -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    📅
+                </div>
+
+                <div>
+
+                    <p>
+                        Today's Attendance
+                    </p>
+
+                    <h2>
+
+                        {% set today_count = namespace(value=0) %}
+
+                        {% for student in attendance %}
+
+                            {% if student["date_time"].startswith(
+                                now_date
+                            ) %}
+
+                                {% set today_count.value =
+                                    today_count.value + 1
+                                %}
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                        {{ today_count.value }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ACTIVE SESSIONS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    🟢
+                </div>
+
+                <div>
+
+                    <p>
+                        Active Sessions
+                    </p>
+
+                    <h2>
+                        {{ sessions|length }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             SESSION MANAGEMENT
+        ====================================== -->
+
+        <section class="dashboard-section">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Attendance Sessions
+                    </h2>
+
+                    <p>
+                        Manage your class attendance sessions.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('create_session') }}"
+                    class="outline-button"
+                >
+
+                    + New Session
+
+                </a>
+
+            </div>
+
+
+
+            {% if sessions %}
+
+
+            <div class="sessions-grid">
+
+
+                {% for item in sessions %}
+
+
+                <div class="modern-session-card">
+
+
+                    <div class="session-card-top">
+
+                        <div class="course-icon">
+                            📚
+                        </div>
+
+
+                        <span class="session-status">
+                            Active
+                        </span>
+
+                    </div>
+
+
+
+                    <h3>
+                        {{ item["course"] }}
+                    </h3>
+
+
+                    <div class="session-code">
+
+                        <span>
+                            Session Code
+                        </span>
+
+                        <strong>
+                            {{ item["session_code"] }}
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="session-details">
+
+                        <div>
+
+                            <span>
+                                👥
+                            </span>
+
+                            {{ item["student_count"] }}
+                            Students
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                📅
+                            </span>
+
+                            {{ item["date_time"] }}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="session-actions">
+
+
+                        <a
+                            href="{{ url_for(
+                                'view_session',
+                                session_id=item['id']
+                            ) }}"
+                            class="view-button"
+                        >
+
+                            View Attendance
+
+                        </a>
+
+
+
+                        <a
+                            href="{{ url_for(
+                                'generate_qr',
+                                session_id=item['id']
+                            ) }}"
+                            class="qr-button"
+                        >
+
+                            📱 QR Code
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+            {% else %}
+
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    📚
+                </div>
+
+                <h3>
+                    No Attendance Sessions
+                </h3>
+
+                <p>
+                    Create your first attendance session
+                    to get started.
+                </p>
+
+                <a
+                    href="{{ url_for('create_session') }}"
+                    class="create-session-button"
+                >
+
+                    Create Your First Session
+
+                </a>
+
+            </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             ATTENDANCE RECORDS
+        ====================================== -->
+
+        <section class="dashboard-section">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Recent Attendance
+                    </h2>
+
+                    <p>
+                        View and search student attendance records.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <form
+                method="GET"
+                action="{{ url_for('dashboard') }}"
+                class="filter-bar"
+            >
+
+
+                <div class="search-box">
+
+                    <span>
+                        🔍
+                    </span>
+
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ search }}"
+                        placeholder="Search by name or index number..."
+                    >
+
+                </div>
+
+
+
+                <input
+                    type="date"
+                    name="date"
+                    value="{{ date }}"
+                    class="date-filter"
+                >
+
+
+                <button
+                    type="submit"
+                    class="filter-button"
+                >
+
+                    Search
+
+                </button>
+
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="clear-button"
+                >
+
+                    Clear
+
+                </a>
+
+
+            </form>
+
+
+
+            <!-- ATTENDANCE TABLE -->
+
+
+            <div class="table-container">
+
+
+                <table class="attendance-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Student
+                            </th>
+
+                            <th>
+                                Index Number
+                            </th>
+
+                            <th>
+                                Course
+                            </th>
+
+                            <th>
+                                Session Code
+                            </th>
+
+                            <th>
+                                Date & Time
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        {% for student in attendance %}
+
+
+                        <tr>
+
+
+                            <td>
+
+                                <div class="student-info">
+
+                                    <div class="student-avatar">
+
+                                        {{ student["name"][0] | upper }}
+
+                                    </div>
+
+                                    <strong>
+
+                                        {{ student["name"] }}
+
+                                    </strong>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+
+                                {{ student["index_number"] }}
+
+                            </td>
+
+
+                            <td>
+
+                                {{ student["course"] }}
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="code-badge">
+
+                                    {{ student["session_code"] }}
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                {{ student["date_time"] }}
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% else %}
+
+
+                        <tr>
+
+                            <td
+                                colspan="5"
+                                class="no-records"
+                            >
+
+                                No attendance records found.
+
+                            </td>
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+</body>
+
+</html>

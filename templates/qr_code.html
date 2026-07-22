@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        QR Code - {{ session_data["course"] }}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="qr-page">
+
+    <div class="qr-card">
+
+        <div class="qr-header">
+
+            <div class="qr-icon">
+                📱
+            </div>
+
+            <h1>
+                Scan to Mark Attendance
+            </h1>
+
+            <p>
+                {{ session_data["course"] }}
+            </p>
+
+        </div>
+
+
+        <div class="qr-code-container">
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='qr_codes/' + qr_filename
+                ) }}"
+                alt="Attendance QR Code"
+            >
+
+        </div>
+
+
+        <div class="qr-session-info">
+
+            <p>
+
+                <strong>
+                    Session Code
+                </strong>
+
+            </p>
+
+            <span>
+                {{ session_data["session_code"] }}
+            </span>
+
+        </div>
+
+
+        <p class="qr-instruction">
+
+            Students can scan this QR code
+            with their phone camera to mark
+            attendance.
+
+        </p>
+
+
+        <div class="qr-actions">
+
+            <a
+                href="{{ url_for(
+                    'view_session',
+                    session_id=session_data['id']
+                ) }}"
+                class="secondary-button"
+            >
+
+                View Attendance
+
+            </a>
+
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="secondary-button"
+            >
+
+                Back to Dashboard
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
